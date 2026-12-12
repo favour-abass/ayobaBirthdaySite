@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Great Vibes", cursive;
+}
+body {
+  background-color: #080f2b;
+}
+.great-vibes-regular {
+  font-weight: 400;
+  font-style: normal;
+}
+
+.primary-bg {
+  background-color: #080f2b;
+}
+.primary-text {
+  color: #080f2b;
+}
+
+.secondary-bg {
+  background-color: #ffffff;
+}
+.secondary-text {
+  color: #ffffff;
+}
+
+.primaryAccent-bg {
+  background-color: #d4a017;
+}
+.primaryAccent-text {
+  color: #d4a017;
+}
+
+.supportingAccent-bg {
+  background-color: #b8860b;
+}
+.supportingAccent-text {
+  color: #b8860b;
+}
+
+.highlight-bg {
+  background-color: #f2c14e;
+}
+.highlight-text {
+  color: #f2c14e;
+}
+
+.supporting-bg {
+  background-color: #172343;
+}
+.supporting-text {
+  color: #172343;
+}
