@@ -1,6 +1,6 @@
 import "./App.css";
 import Hero from "./Hero";
-import Postcard from "./postcard";
+import Postcard from "./Postcard";
 
 function App() {
   return (
