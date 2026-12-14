@@ -1,6 +1,7 @@
 import "./App.css";
 import Hero from "./Hero";
 import Postcard from "./Postcard";
+import Wishes from "./Wishes";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       </audio>
       <Hero />
       <Postcard />
+      <Wishes />
     </div>
   );
 }
