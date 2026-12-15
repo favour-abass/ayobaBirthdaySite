@@ -53,3 +53,38 @@ body {
 .supporting-text {
   color: #172343;
 }
+
+/* Polaroid photograph */
+.polaroid {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px 35px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--r));
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Photo container */
+.polaroid-inner {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+/* Actual photograph */
+.polaroid-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover effect */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  z-index: 20;
+}

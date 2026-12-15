@@ -1,5 +1,6 @@
 import "./App.css";
 import Hero from "./Hero";
+import Polaroid from "./Polaroid";
 import Postcard from "./Postcard";
 import Wishes from "./Wishes";
 
@@ -12,6 +13,7 @@ function App() {
       <Hero />
       <Postcard />
       <Wishes />
+      <Polaroid />
     </div>
   );
 }
