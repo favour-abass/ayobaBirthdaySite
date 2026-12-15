@@ -88,3 +88,77 @@ body {
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
   z-index: 20;
 }
+
+/* Film strip: a sideways-scrolling reel of videos.
+   Replace your old .film and .film img rules with these. */
+.film {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.6rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hide the scrollbar (Firefox) */
+  background: #111;
+}
+.film::-webkit-scrollbar {
+  display: none; /* hide the scrollbar (Chrome, Edge, Safari) */
+}
+
+/* The long strip inside. The sprocket holes live here so they scroll with the videos. */
+.film-track {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+  min-width: 100%;
+  padding: 1.2rem 0.6rem;
+  background-color: #111;
+  background-image:
+    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px);
+  background-size:
+    100% 6px,
+    100% 6px;
+  background-position:
+    0 0.3rem,
+    0 calc(100% - 0.3rem);
+  background-repeat: no-repeat;
+}
+
+/* One frame. Change the width or aspect-ratio to resize every frame at once. */
+.film video {
+  flex: 0 0 auto;
+  width: clamp(11rem, 26vw, 16rem);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  scroll-snap-align: center;
+  background: #000;
+}
+
+.tooltip-container {
+  position: absolute;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}
+
+.tooltip-container:hover .tooltip,
+.tooltip-container:focus-within .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
