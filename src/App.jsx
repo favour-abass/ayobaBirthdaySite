@@ -1,5 +1,6 @@
 import "./App.css";
 import Hero from "./Hero";
+import Playlist from "./Playlist";
 import Polaroid from "./Polaroid";
 import Postcard from "./Postcard";
 import VideoTape from "./VideoTape";
@@ -13,9 +14,9 @@ function App() {
       </audio>
       <Hero />
       <Postcard />
-      <Wishes />
       <Polaroid />
       <VideoTape />
+      <Playlist />
     </div>
   );
 }
