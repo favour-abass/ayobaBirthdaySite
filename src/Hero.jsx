@@ -1,20 +1,13 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
-import {
-  PartyFace,
-  Balloon,
-  Bow,
-  PartyPopper,
-  Gift,
-  ConfettiBall,
-} from "./components/partyIcons";
 
 const CONFETTI_COLORS = ["#d4a017", "#f2c14e", "#b8860b", "#ffffff", "#172343"];
 const CONFETTI_COUNT = 110;
 
-const LEFT_CLUSTER = { main: PartyFace, small: [Balloon, Bow] };
-const RIGHT_CLUSTER = { main: PartyPopper, small: [Gift, ConfettiBall] };
+/* Emoji decorations: one cluster on each side of the text */
+const LEFT_CLUSTER = { main: "🥳", small: ["🎈", "🎀"] };
+const RIGHT_CLUSTER = { main: "🎉", small: ["🎁", "🎊"] };
 
-function EmojiCluster({ main: Main, small: [SmallA, SmallB], side }) {
+function EmojiCluster({ main, small, side }) {
   const flip = side === "right";
   return (
     <div
@@ -22,7 +15,7 @@ function EmojiCluster({ main: Main, small: [SmallA, SmallB], side }) {
       aria-hidden="true"
     >
       <span className="hero-bob absolute inset-0 flex items-center justify-center text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
-        <Main />
+        {main}
       </span>
       <span
         className="hero-bob absolute text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
@@ -33,7 +26,7 @@ function EmojiCluster({ main: Main, small: [SmallA, SmallB], side }) {
           animationDelay: "0.8s",
         }}
       >
-        <SmallA />
+        {small[0]}
       </span>
       <span
         className="hero-bob absolute text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
@@ -44,7 +37,7 @@ function EmojiCluster({ main: Main, small: [SmallA, SmallB], side }) {
           animationDelay: "1.6s",
         }}
       >
-        <SmallB />
+        {small[1]}
       </span>
     </div>
   );
