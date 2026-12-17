@@ -268,9 +268,8 @@ const Playlist = () => {
   }, []);
 
   return (
-    <section className="supporting-bg pt-14 pb-10">
-      <div className="relative isolate overflow-hidden px-33 grid grid-cols-12 gap-20 ">
-        <style>{`
+    <div className="relative isolate overflow-hidden py-20 px-33 grid grid-cols-12 gap-20 supporting-bg">
+      <style>{`
         @keyframes playlist-float {
           0%, 100% { translate: 0 0; }
           50%      { translate: 0 -10px; }
@@ -279,149 +278,180 @@ const Playlist = () => {
           0%, 100% { translate: 0 0; }
           50%      { translate: 0 -10px; }
         }
+        @keyframes playlist-spin {
+          from { rotate: 0deg; }
+          to   { rotate: 360deg; }
+        }
+        @keyframes playlist-sway {
+          0%, 100% { rotate: -2.5deg; translate: -3px 0; }
+          50%      { rotate: 2.5deg;  translate: 3px 0; }
+        }
+        @keyframes playlist-shine {
+          0%, 100% { background-position: 0% 50%; }
+          50%      { background-position: 100% 50%; }
+        }
         .playlist-float { animation: playlist-float 5s ease-in-out infinite; }
+        /* the record turns slowly and steadily, like it's playing */
+        .playlist-spin  { animation: playlist-spin 14s linear infinite; transform-origin: 50% 50%; }
+        /* the QR code sways gently, like a card hanging from a string */
+        .playlist-sway  { animation: playlist-sway 5s ease-in-out infinite; transform-origin: 50% 0%; }
+        /* the gold frame has a slow shimmer */
+        .playlist-frame {
+          background-image: linear-gradient(120deg, #b8860b, #f2c14e 25%, #d4a017 50%, #f2c14e 75%, #b8860b);
+          background-size: 250% 250%;
+          animation: playlist-shine 8s ease-in-out infinite;
+        }
         .playlist-drift { animation: playlist-drift 8s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .playlist-float, .playlist-drift { animation: none; }
+          .playlist-float, .playlist-drift, .playlist-spin, .playlist-sway, .playlist-frame { animation: none; }
         }
       `}</style>
 
-        {/* ---------- Background SVGs (furthest back) ---------- */}
-        <div
-          className="pointer-events-none absolute inset-0 -z-10"
-          aria-hidden="true"
+      {/* ---------- Background SVGs (furthest back) ---------- */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
+        {/* two dotted wavy lines, like a music staff drifting across */}
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
         >
-          {/* two dotted wavy lines, like a music staff drifting across */}
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 1000 600"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M-10 70 C140 20 260 120 420 70 S700 20 860 75 S960 100 1010 60"
-              fill="none"
-              stroke="#d4a017"
-              strokeOpacity=".25"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeDasharray="2 12"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d="M-10 545 C130 500 280 585 450 545 S720 480 870 545 S970 575 1010 540"
-              fill="none"
-              stroke="#d4a017"
-              strokeOpacity=".25"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeDasharray="2 12"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-
-          {/* tiny confetti */}
-          {confetti.map((c, i) => (
-            <span
-              key={i}
-              className="absolute"
-              style={{
-                top: c.top,
-                left: c.left,
-                width: c.size,
-                height: c.size * 0.6,
-                backgroundColor: c.color,
-                opacity: c.o,
-                rotate: `${c.rot}deg`,
-                borderRadius: 1,
-              }}
-            />
-          ))}
-
-          {/* faint gold line icons */}
-          {BG_ICONS.map((b, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="playlist-drift absolute"
-              style={{
-                top: b.top,
-                left: b.left,
-                right: b.right,
-                width: b.size,
-                height: b.size,
-                color: b.color,
-                opacity: b.o,
-                rotate: `${b.rot}deg`,
-                animationDelay: `${(i % 6) * 0.9}s`,
-              }}
-            >
-              {ICONS[b.icon]}
-            </svg>
-          ))}
-        </div>
-
-        {/* ---------- Decorations ---------- */}
-        <img
-          src={goldMusic}
-          alt=""
-          aria-hidden="true"
-          draggable="false"
-          className="pointer-events-none select-none absolute -z-10 bottom-0 right-0 w-[55%] max-w-none"
-        />
-
-        {/* blue music notes, top-right (behind) */}
-        <Cropped
-          src={blueMusic}
-          iw={735}
-          x={67}
-          y={286}
-          w={600}
-          h={162}
-          className="absolute -z-10 top-[6%] right-[3%] w-[20%]"
-        />
-
-        {/* blue music notes again, mirrored, under the playlist card (behind) */}
-        <Cropped
-          src={blueMusic}
-          iw={735}
-          x={67}
-          y={286}
-          w={600}
-          h={162}
-          className="absolute -z-10 bottom-[3%] left-[6%] w-[16%] -scale-x-100 opacity-80"
-        />
-
-        {/* headphones resting on the edge of the vinyl (in front) */}
-        <Cropped
-          src={headphones}
-          iw={736}
-          x={214}
-          y={392}
-          w={317}
-          h={288}
-          className="playlist-float absolute z-30 bottom-[9%] left-[39%] w-[10%] -rotate-12"
-          imgStyle={{ filter: STICKER }}
-        />
-
-        <img className="mx-auto col-span-5 w-80" src={screenshot} alt="" />
-        <div className="relative col-span-7">
-          <img
-            src={qrCode}
-            alt=""
-            className="absolute z-20 top-20 left-60 w-sm"
+          <path
+            d="M-10 70 C140 20 260 120 420 70 S700 20 860 75 S960 100 1010 60"
+            fill="none"
+            stroke="#d4a017"
+            strokeOpacity=".25"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeDasharray="2 12"
+            vectorEffect="non-scaling-stroke"
           />
-          <img src={vinyl} alt="" className="absolute z-10 w-md" />
+          <path
+            d="M-10 545 C130 500 280 585 450 545 S720 480 870 545 S970 575 1010 540"
+            fill="none"
+            stroke="#d4a017"
+            strokeOpacity=".25"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeDasharray="2 12"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        {/* tiny confetti */}
+        {confetti.map((c, i) => (
+          <span
+            key={i}
+            className="absolute"
+            style={{
+              top: c.top,
+              left: c.left,
+              width: c.size,
+              height: c.size * 0.6,
+              backgroundColor: c.color,
+              opacity: c.o,
+              rotate: `${c.rot}deg`,
+              borderRadius: 1,
+            }}
+          />
+        ))}
+
+        {/* faint gold line icons */}
+        {BG_ICONS.map((b, i) => (
+          <svg
+            key={i}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="playlist-drift absolute"
+            style={{
+              top: b.top,
+              left: b.left,
+              right: b.right,
+              width: b.size,
+              height: b.size,
+              color: b.color,
+              opacity: b.o,
+              rotate: `${b.rot}deg`,
+              animationDelay: `${(i % 6) * 0.9}s`,
+            }}
+          >
+            {ICONS[b.icon]}
+          </svg>
+        ))}
+      </div>
+
+      {/* ---------- Decorations ---------- */}
+      {/* gold music staff flowing in from the bottom-right corner (behind everything) */}
+      <img
+        src={goldMusic}
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="pointer-events-none select-none absolute -z-10 bottom-0 right-0 w-[55%] max-w-none"
+      />
+
+      {/* blue music notes, top-right (behind) */}
+      <Cropped
+        src={blueMusic}
+        iw={735}
+        x={67}
+        y={286}
+        w={600}
+        h={162}
+        className="absolute -z-10 top-[6%] right-[3%] w-[20%]"
+      />
+
+      {/* blue music notes again, mirrored, under the playlist card (behind) */}
+      <Cropped
+        src={blueMusic}
+        iw={735}
+        x={67}
+        y={286}
+        w={600}
+        h={162}
+        className="absolute -z-10 bottom-[3%] left-[6%] w-[16%] -scale-x-100 opacity-80"
+      />
+
+      {/* headphones resting on the edge of the vinyl (in front) */}
+      <Cropped
+        src={headphones}
+        iw={736}
+        x={214}
+        y={392}
+        w={317}
+        h={288}
+        className="playlist-float absolute z-30 bottom-[9%] left-[39%] w-[10%] -rotate-12"
+        imgStyle={{ filter: STICKER }}
+      />
+
+      {/* ---------- Your section (unchanged) ---------- */}
+      {/* Spotify screenshot in a gold frame: gold edge, thin navy gap, thin gold line, then the picture */}
+      <div className="mx-auto col-span-5 self-start w-80 rounded-[1.4rem] p-1.5 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)]">
+        <div className="rounded-[1.1rem] bg-[#080f2b] p-1.5">
+          <div className="rounded-[0.8rem] p-0.5 bg-[#d4a017]/80">
+            <img
+              className="block w-full rounded-[0.65rem]"
+              src={screenshot}
+              alt=""
+            />
+          </div>
         </div>
       </div>
-      <p className="secondary-text text-5xl text-center mt-10">
-        I made this playlist for you{" "}
-      </p>
-    </section>
+      <div className="relative col-span-7">
+        <img
+          src={qrCode}
+          alt=""
+          className="playlist-sway absolute z-20 top-20 left-60 w-sm"
+        />
+        <img src={vinyl} alt="" className="playlist-spin absolute z-10 w-md" />
+      </div>
+    </div>
   );
 };
 
