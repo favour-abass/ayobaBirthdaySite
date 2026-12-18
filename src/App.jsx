@@ -1,4 +1,5 @@
 import "./App.css";
+import Footer from "./Footer";
 import Hero from "./Hero";
 import Playlist from "./Playlist";
 import Polaroid from "./Polaroid";
@@ -17,6 +18,7 @@ function App() {
       <Polaroid />
       <VideoTape />
       <Playlist />
+      <Footer />
     </div>
   );
 }
