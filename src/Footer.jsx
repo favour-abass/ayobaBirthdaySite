@@ -445,7 +445,7 @@ const Footer = () => {
 
       {/* Fades the photo into the playlist section above it (same colour as that section) */}
       <div
-        className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[#172343] to-transparent"
+        className="absolute inset-x-0 top-0 -z-10 h-24 bg-linear-to-b from-[#172343] to-transparent"
         aria-hidden="true"
       />
 
@@ -456,7 +456,7 @@ const Footer = () => {
       >
         {/* thin gold frame, like the one around the playlist screenshot */}
         <div className="absolute inset-3 rounded-[1.4rem] border border-[#d4a017]/55 md:inset-5" />
-        <div className="absolute inset-[18px] rounded-[1.2rem] border border-[#f2c14e]/25 md:inset-[28px]" />
+        <div className="absolute inset-4.5 rounded-[1.2rem] border border-[#f2c14e]/25 md:inset-7" />
 
         {/* two dotted gold waves */}
         <svg
