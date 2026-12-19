@@ -4,11 +4,15 @@ import img2 from "./assets/images/polaroid2.jpeg";
 import img3 from "./assets/images/polaroid3.jpeg";
 import img4 from "./assets/images/polaroid4.jpeg";
 import img5 from "./assets/images/polaroid5.jpeg";
-import img6 from "./assets/images/polaroid6.jpeg";
-import img7 from "./assets/images/polaroid7.jpeg";
-import img8 from "./assets/images/polaroid8.jpeg";
+import img6 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 6th photo
+import img7 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 7th photo
+import img8 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 8th photo
+import { reasonsFor } from "./reasons";
 
 const images = [img1, img2, img3, img4, img5, img6, img7, img8];
+
+// things 7 to 14 from reasons.js, one caption per polaroid
+const reasons = reasonsFor("polaroid");
 
 // Each polaroid: its photo's alt text and its tilt.
 const MEMORIES = [
@@ -22,7 +26,12 @@ const MEMORIES = [
   { alt: "Memory 8", r: "-4deg" },
 ];
 
-/* BACKGROUND ICONS*/
+/* ------------------------------------------------------------------
+   BACKGROUND ICONS  (faint gold line icons around the section)
+   Positions are % of the section. Use left OR right, and top.
+   size = px, rot = tilt, o = opacity. Add, remove or move freely.
+   hideOnMobile hides it on phones.
+   ------------------------------------------------------------------ */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const BG_ICONS = [
@@ -261,7 +270,10 @@ const Polaroid = () => {
     }));
   }, []);
 
-  // Builds the dotted road through the polaroids a heart sits at the bottom of every dip.
+  // Builds the dotted road from where the polaroids ACTUALLY are, so it follows each one:
+  // it runs 1 -> 2 -> 3 -> 4, drops down the right side, then runs 8 -> 7 -> 6 -> 5.
+  // Between neighbours it dips out from under one photo and tucks behind the next.
+  // A heart sits at the bottom of every dip.
   const drawRoad = () => {
     const grid = gridRef.current;
     if (!grid || window.innerWidth < 768) {
@@ -502,7 +514,7 @@ const Polaroid = () => {
       {/* ---------- Content ---------- */}
       <div className="relative z-10 px-4 md:px-8">
         <h2 className="font-script text-4xl md:text-4xl lg:text-5xl text-center text-white mb-8 md:mb-6 reveal">
-          Our Time Together
+          Our Year Together
         </h2>
 
         {/* The road is drawn from the real polaroid positions (see drawRoad), behind
@@ -558,18 +570,48 @@ const Polaroid = () => {
             ref={gridRef}
             className="relative grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-8 md:gap-x-10 md:gap-y-12"
           >
-            {MEMORIES.map((m, index) => (
-              <figure key={m.alt} className="polaroid" style={{ "--r": m.r }}>
-                <div className="polaroid-inner">
-                  <img
-                    src={images[index]}
-                    alt={m.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </figure>
-            ))}
+            {MEMORIES.map((m, index) => {
+              const r = reasons[index];
+              return (
+                <figure
+                  key={m.alt}
+                  className="polaroid"
+                  // a taller white strip at the bottom to hold the caption;
+                  // container-type lets the caption size itself from the polaroid's width (cqw)
+                  style={{
+                    "--r": m.r,
+                    paddingBottom: "3.3rem",
+                    containerType: "inline-size",
+                  }}
+                >
+                  <div className="polaroid-inner">
+                    <img
+                      src={images[index]}
+                      alt={m.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  {r && (
+                    <>
+                      {/* number tag on the corner, like a sticker */}
+                      <span className="absolute -left-3 -top-3 z-10 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b] shadow-md">
+                        {r.n}
+                      </span>
+
+                      {/* handwritten caption in the white strip */}
+                      <figcaption
+                        className="absolute inset-x-2.5 bottom-0 flex h-[3.3rem] items-center justify-center text-center leading-[1.05] text-[#172343]"
+                        style={{ fontSize: "clamp(0.85rem, 7.6cqw, 1.3rem)" }}
+                      >
+                        {r.short || r.title}
+                      </figcaption>
+                    </>
+                  )}
+                </figure>
+              );
+            })}
           </div>
         </div>
       </div>

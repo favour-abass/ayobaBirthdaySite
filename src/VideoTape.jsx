@@ -6,10 +6,22 @@ import video4 from "./assets/videos/video4.mp4";
 import video5 from "./assets/videos/video5.mp4";
 import video6 from "./assets/videos/video6.mp4";
 import video7 from "./assets/videos/video7.mp4";
+import { reasonsFor } from "./reasons";
 
 const videos = [video1, video2, video3, video4, video5, video6, video7];
 
-/* DOODLES */
+// things 15 to 21 from reasons.js, one caption under each video
+const reasons = reasonsFor("video");
+
+/* ------------------------------------------------------------------
+   DOODLES  (PNGs in  public/doodles/ )
+   They're stuck onto the reel like stickers, so they always stay with it.
+   m = position on phones, d = position on desktop (md and up)
+   top/bottom/left/right are % of the reel; negative = hangs outside it.
+   w = [phone, desktop] width as % of the reel width     rot = tilt in degrees
+   anim: "float" | "wiggle" (optional)
+   A file that isn't in the folder yet is simply hidden.
+   ------------------------------------------------------------------ */
 const DOODLES = [
   {
     file: "play-heart.png",
@@ -42,7 +54,7 @@ const DOODLES = [
     anim: "float",
     hideOnMobile: true,
     m: { top: "20%", left: "0%" },
-    d: { top: "0%", left: "-5%" },
+    d: { top: "20%", left: "-3%" },
   },
   {
     file: "love-letter.png",
@@ -62,7 +74,11 @@ const DOODLES = [
   },
 ];
 
-/* BACKGROUND DECOR */
+/* ------------------------------------------------------------------
+   BACKGROUND DECOR  (faint gold line icons + dotted wavy lines + tiny confetti)
+   Positions are % of the section. Use left OR right, and top.
+   size = px, rot = tilt, o = opacity. Add, remove or move freely.
+   ------------------------------------------------------------------ */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const BG_ICONS = [
@@ -264,7 +280,6 @@ const VideoTape = () => {
   const filmRef = useRef(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
-  const [hover, onHover] = useState(false);
   const reelRef = useRef(null);
 
   // Tiny confetti squares scattered across the background (same on every render)
@@ -534,69 +549,75 @@ const VideoTape = () => {
           aria-label="Video memories. Scroll sideways to see more."
         >
           <div className="film-track">
-            {videos.map((video, index) => (
-              <video
-                key={index}
-                muted
-                loop
-                autoPlay
-                playsInline
-                preload="metadata"
-              >
-                <source src={video} type="video/mp4" />
-                Your browser does not support HTML video.
-              </video>
-            ))}
+            {videos.map((video, index) => {
+              const r = reasons[index];
+              return (
+                <figure key={index}>
+                  <div className="relative">
+                    <video muted loop autoPlay playsInline preload="metadata">
+                      <source src={video} type="video/mp4" />
+                      Your browser does not support HTML video.
+                    </video>
+                    {r && (
+                      <span className="absolute left-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b] shadow-md">
+                        {r.n}
+                      </span>
+                    )}
+                  </div>
+                  {r && (
+                    <figcaption>
+                      <span className="film-cap-title">{r.title}</span>
+                      {r.note && (
+                        <span className="film-cap-note">{r.note}</span>
+                      )}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
           </div>
         </div>
 
-        <div className="tooltip-container absolute left-2 top-1/2 z-10 -translate-y-1/2">
-          <button
-            type="button"
-            onClick={() => scrollFilm(-1)}
-            disabled={atStart}
-            aria-label="Previous video"
-            className="absolute left-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#d4a017]/70 bg-black/60 text-[#d4a017] transition hover:bg-black/80 disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12 my-button"
+        <button
+          type="button"
+          onClick={() => scrollFilm(-1)}
+          disabled={atStart}
+          aria-label="Previous video"
+          className="absolute left-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#d4a017]/70 bg-black/60 text-[#d4a017] transition hover:bg-black/80 disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </button>
-          <span className="tooltip">Click here to go back 😊</span>
-        </div>
-        <div className="tooltip-container absolute right-2 top-1/2 z-10 -translate-y-1/2">
-          {/* next button */}
-          <button
-            type="button"
-            onClick={() => scrollFilm(1)}
-            disabled={atEnd}
-            aria-label="Next video"
-            className="absolute right-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#d4a017]/70 bg-black/60 text-[#d4a017] transition hover:bg-black/80 disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12 my-button"
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollFilm(1)}
+          disabled={atEnd}
+          aria-label="Next video"
+          className="absolute right-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#d4a017]/70 bg-black/60 text-[#d4a017] transition hover:bg-black/80 disabled:pointer-events-none disabled:opacity-0 md:h-12 md:w-12"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-          <span className="tooltip">Click here to view more memories 🤭</span>
-        </div>
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
 
       <p className="tracking-widest primaryAccent-text text-lg md:text-6xl mt-12 md:mt-14 reveal">

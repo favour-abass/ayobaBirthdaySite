@@ -2,7 +2,23 @@ import React, { useEffect, useRef, useState } from "react";
 import photoBg from "./assets/images/photo-bg.jpg";
 import children from "./assets/images/children.jpeg";
 import postcardImg from "./assets/images/msg-card.jpg";
+import { reasonsFor } from "./reasons";
 
+/* ------------------------------------------------------------------
+   DOODLES  (your downloaded PNGs, in  public/doodles/ )
+   Each doodle is attached to one of the two cards (card: 1 = photo card,
+   2 = quote card), like a sticker. Because it moves with the card, it can
+   never drift away from it, whatever the screen size.
+
+   m = position on phones, d = position on desktop (md and up)
+   top/bottom/left/right are % of that card. Negative numbers hang OUTSIDE
+   the card edge (so it overlaps the corner); positive numbers sit inside it.
+   w = [phone, desktop] width as % of the card width
+   rot = tilt in degrees
+   layer: "front" sits on top of the card, "back" tucks behind it
+   anim:  "float" | "wiggle" (optional)
+   A file that doesn't exist yet is simply hidden.
+   ------------------------------------------------------------------ */
 const DOODLES = [
   // ---- photo card (top) ----
   {
@@ -127,6 +143,12 @@ const DOODLES = [
   },
 ];
 
+/* ------------------------------------------------------------------
+   BACKGROUND ICONS  (small gold line icons scattered in the background)
+   icon: key of ICONS below      size: px
+   color: any css colour         o: opacity (0 to 1)
+   Positions are % of the section. Add, remove or move as you like.
+   ------------------------------------------------------------------ */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const BG_ICONS = [
@@ -345,9 +367,10 @@ function Postcard() {
   // so the viewer sees both cards at once. Phones are never scaled.
   useEffect(() => {
     const NATURAL_HEIGHT = 704; // px height of the section at full size
-    const NATURAL_WIDTH = 640; // px width of the section at full size
     const update = () => {
       if (window.innerWidth < 768) return setScale(1);
+      // px width of the section at full size: with the side notes on big screens it's wider
+      const NATURAL_WIDTH = window.innerWidth >= 1024 ? 1120 : 640;
       const s = Math.min(
         1,
         window.innerHeight / NATURAL_HEIGHT,
@@ -415,6 +438,69 @@ function Postcard() {
         </div>
       ),
     );
+
+  /* ------------------------------------------------------------------
+     SIDE NOTES  (things 1 to 6, from reasons.js)
+     On big screens they sit at the left and right of each card.
+     On phones and tablets they sit under the card instead.
+     NOTE_GROUPS says which note goes where (0 = the first of the six).
+     ------------------------------------------------------------------ */
+  const notes = reasonsFor("postcard");
+  const NOTE_GROUPS = {
+    1: { left: [0], right: [1, 2] },
+    2: { left: [3, 4], right: [5] },
+  };
+  const renderNotes = (card) => {
+    const column = (side, indexes) => (
+      <div
+        key={side}
+        className={`mt-5 flex flex-col gap-4 lg:absolute lg:top-1/2 lg:mt-0 lg:w-[62cqw] lg:-translate-y-1/2 ${
+          side === "left"
+            ? "lg:right-[calc(100%+11cqw)]"
+            : "lg:left-[calc(100%+11cqw)]"
+        }`}
+      >
+        {indexes.map((k) => {
+          const r = notes[k];
+          if (!r) return null;
+          const delay = 500 + k * 140;
+          return (
+            <div
+              key={r.n}
+              className="relative rounded-md bg-[#fffaf0] px-[max(0.9rem,3.4cqw)] py-[max(0.7rem,2.6cqw)] text-center text-[#172343] shadow-[0_8px_18px_rgba(0,0,0,0.35)]"
+              style={{
+                rotate: `${k % 2 ? 1.6 : -1.6}deg`,
+                opacity: visible ? 1 : 0,
+                translate: visible
+                  ? "0 0"
+                  : `${side === "left" ? -28 : 28}px 0`,
+                transition: `opacity 700ms ease-out ${delay}ms, translate 800ms cubic-bezier(.2,.8,.3,1) ${delay}ms`,
+              }}
+            >
+              <span className="absolute -left-2 -top-3 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b] shadow">
+                {r.n}
+              </span>
+              <p className="text-[max(1.2rem,5.4cqw)] leading-[1.15]">
+                {r.title}
+              </p>
+              {r.note && (
+                <p className="mt-1 font-sans text-[max(0.78rem,3.1cqw)] leading-snug text-[#172343]/75">
+                  {r.note}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+    const g = NOTE_GROUPS[card];
+    return (
+      <>
+        {column("left", g.left)}
+        {column("right", g.right)}
+      </>
+    );
+  };
 
   return (
     // overflow-x-clip stops items hanging off the edge from causing sideways scroll on phones
@@ -504,36 +590,43 @@ function Postcard() {
           </svg>
         ))}
 
-        {/* Your cards (more space between them) */}
+        {/* Your cards (more space between them), each with its notes beside it */}
         <div className="relative z-10 grid grid-cols-1 gap-y-12 py-3 md:gap-y-[calc(4rem*var(--s))] md:py-[calc(0.75rem*var(--s))]">
           <div className="relative w-full max-w-md mx-auto md:max-w-[calc(28rem*var(--s))] @container">
-            {renderDoodles(1)}
-            <img
-              className="w-lg"
-              loading="eager"
-              src={photoBg}
-              alt="childhood image of the couple"
-            />
-            <img
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/5"
-              loading="eager"
-              src={children}
-              alt="background image"
-            />
+            <div className="relative">
+              {renderDoodles(1)}
+              <img
+                className="w-lg"
+                loading="eager"
+                src={photoBg}
+                alt="childhood image of the couple"
+              />
+              <img
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/5"
+                loading="eager"
+                src={children}
+                alt="background image"
+              />
+            </div>
+            {renderNotes(1)}
           </div>
-          {/* [container-type:inline-size] lets the quote text size itself from the card width (cqw) */}
+
+          {/* [container-type:inline-size] lets the quote text and the notes size themselves from the card width (cqw) */}
           <div className="relative w-full max-w-md mx-auto md:max-w-[calc(28rem*var(--s))] @container">
-            {renderDoodles(2)}
-            <img
-              className=""
-              loading="eager"
-              src={postcardImg}
-              alt="postcard"
-            />
-            <p className="absolute left-[28.6%] top-[15.9%] w-2/5 -rotate-6 text-[6cqw] sm:text-[8cqw] leading-[1.11] primaryAccent-text">
-              always find time for the things that make you feel happy to be
-              alive
-            </p>
+            <div className="relative">
+              {renderDoodles(2)}
+              <img
+                className=""
+                loading="eager"
+                src={postcardImg}
+                alt="postcard"
+              />
+              <p className="absolute left-[28.6%] top-[15.9%] w-2/5 -rotate-6 text-[8cqw] leading-[1.11] primaryAccent-text">
+                always find time for the things that make you feel happy to be
+                alive
+              </p>
+            </div>
+            {renderNotes(2)}
           </div>
         </div>
       </div>
