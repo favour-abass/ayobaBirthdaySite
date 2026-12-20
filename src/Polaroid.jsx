@@ -4,9 +4,9 @@ import img2 from "./assets/images/polaroid2.jpeg";
 import img3 from "./assets/images/polaroid3.jpeg";
 import img4 from "./assets/images/polaroid4.jpeg";
 import img5 from "./assets/images/polaroid5.jpeg";
-import img6 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 6th photo
-import img7 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 7th photo
-import img8 from "./assets/images/polaroid1.jpeg"; // placeholder until you have the 8th photo
+import img6 from "./assets/images/polaroid6.jpeg";
+import img7 from "./assets/images/polaroid7.jpeg";
+import img8 from "./assets/images/polaroid8.jpeg";
 import { reasonsFor } from "./reasons";
 
 const images = [img1, img2, img3, img4, img5, img6, img7, img8];
@@ -26,12 +26,7 @@ const MEMORIES = [
   { alt: "Memory 8", r: "-4deg" },
 ];
 
-/* ------------------------------------------------------------------
-   BACKGROUND ICONS  (faint gold line icons around the section)
-   Positions are % of the section. Use left OR right, and top.
-   size = px, rot = tilt, o = opacity. Add, remove or move freely.
-   hideOnMobile hides it on phones.
-   ------------------------------------------------------------------ */
+/* BACKGROUND ICONS  */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const BG_ICONS = [
