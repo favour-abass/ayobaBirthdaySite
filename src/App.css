@@ -114,8 +114,8 @@ body {
   padding: 1.2rem 0.6rem;
   background-color: #111;
   background-image:
-    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px),
-    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px);
+    repeating-gradient-gradient(90deg, #444 0 10px, transparent 10px 20px),
+    repeating-gradient-gradient(90deg, #444 0 10px, transparent 10px 20px);
   background-size:
     100% 6px,
     100% 6px;

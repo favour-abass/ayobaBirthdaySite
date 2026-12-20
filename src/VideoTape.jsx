@@ -542,19 +542,40 @@ const VideoTape = () => {
 
         <div
           ref={filmRef}
-          className="film"
+          className="w-full snap-x snap-mandatory scroll-px-[0.6rem] overflow-x-auto overflow-y-hidden scroll-smooth bg-[#111] scrollbar-none [&::-webkit-scrollbar]:hidden"
           onScroll={updateEnds}
           tabIndex={0}
           role="region"
           aria-label="Video memories. Scroll sideways to see more."
         >
-          <div className="film-track">
+          {/* the long strip of film: the grey dashes along the top and bottom are the sprocket holes */}
+          <div
+            className="flex w-max min-w-full gap-2 px-[0.6rem] pt-[1.2rem] pb-[1.6rem]"
+            style={{
+              backgroundColor: "#111",
+              backgroundImage:
+                "repeating-linear-gradient(90deg, #6b6b6b 0 10px, transparent 10px 20px), repeating-linear-gradient(90deg, #6b6b6b 0 10px, transparent 10px 20px)",
+              backgroundSize: "100% 6px, 100% 6px",
+              backgroundPosition: "0 0.3rem, 0 calc(100% - 0.3rem)",
+              backgroundRepeat: "no-repeat",
+            }}
+          >
             {videos.map((video, index) => {
               const r = reasons[index];
               return (
-                <figure key={index}>
+                <figure
+                  key={index}
+                  className="m-0 w-[clamp(11rem,26vw,16rem)] shrink-0 snap-center"
+                >
                   <div className="relative">
-                    <video muted loop autoPlay playsInline preload="metadata">
+                    <video
+                      className="block aspect-16/10 w-full bg-black object-cover"
+                      muted
+                      loop
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                    >
                       <source src={video} type="video/mp4" />
                       Your browser does not support HTML video.
                     </video>
@@ -565,10 +586,14 @@ const VideoTape = () => {
                     )}
                   </div>
                   {r && (
-                    <figcaption>
-                      <span className="film-cap-title">{r.title}</span>
+                    <figcaption className="flex min-h-[5.2em] flex-col items-center gap-[0.2rem] px-[0.2rem] pt-[0.6rem] text-center text-[#f2c14e]">
+                      <span className="block text-[clamp(1rem,1.5vw,1.25rem)] leading-[1.15]">
+                        {r.title}
+                      </span>
                       {r.note && (
-                        <span className="film-cap-note">{r.note}</span>
+                        <span className="block font-sans text-[0.78rem] leading-[1.3] text-[#fff7dc]/75">
+                          {r.note}
+                        </span>
                       )}
                     </figcaption>
                   )}

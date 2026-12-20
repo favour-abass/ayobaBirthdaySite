@@ -5,6 +5,10 @@ import vinyl from "./assets/images/vinyl.png";
 import goldMusic from "./assets/images/gold-music.png";
 import blueMusic from "./assets/images/blue-music.png";
 import headphones from "./assets/images/headphones.png";
+import { reasonsFor } from "./reasons";
+
+// thing 22 from reasons.js: a note stuck between the playlist card and the vinyl
+const [note] = reasonsFor("playlist");
 
 /* Shows just part of an image. Your blue-music and headphones files have a lot of
    empty transparent space around the artwork, so this crops to the artwork itself.
@@ -432,8 +436,8 @@ const Playlist = () => {
 
       {/* ---------- Your section (unchanged) ---------- */}
       {/* Spotify screenshot in a gold frame: gold edge, thin navy gap, thin gold line, then the picture */}
-      <div className="mx-auto col-span-5 self-start w-80 rounded-[1.4rem] p-1.5 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)]">
-        <div className="rounded-[1.1rem] bg-[#080f2b] p-1.5">
+      <div className="mx-auto col-span-5 self-start w-80 rounded-[1.4rem] p-1.25 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)]">
+        <div className="rounded-[1.1rem] bg-[#080f2b] p-1.25">
           <div className="rounded-[0.8rem] p-0.5 bg-[#d4a017]/80">
             <img
               className="block w-full rounded-[0.65rem]"
@@ -451,6 +455,25 @@ const Playlist = () => {
         />
         <img src={vinyl} alt="" className="playlist-spin absolute z-10 w-md" />
       </div>
+
+      {/* The note: sits under the content on small screens, stuck beside the vinyl on big ones */}
+      {note && (
+        <div className="col-span-12 mx-auto w-full max-w-sm lg:contents">
+          <div className="relative z-30 rounded-md bg-[#fffaf0] px-4 py-3 text-center text-[#172343] shadow-[0_8px_18px_rgba(0,0,0,0.4)] lg:absolute lg:left-[38.5%] lg:top-[11%] lg:w-[clamp(11rem,15vw,15rem)] lg:-rotate-2">
+            <span className="absolute -left-2 -top-3 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b] shadow">
+              {note.n}
+            </span>
+            <p className="text-[clamp(1.2rem,1.7vw,1.6rem)] leading-[1.15]">
+              {note.title}
+            </p>
+            {note.note && (
+              <p className="mt-1 font-sans text-[0.8rem] leading-snug text-[#172343]/75">
+                {note.note}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
