@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from "react";
-import paper from "./assets/images/paper.png"; // 736 x 1308, transparent background
-import { LETTER } from "./reasons";
+import paper from "../assets/images/paper.png"; // 736 x 1308, transparent background
+import { LETTER } from "../reasons";
 
 // where the text goes, in % of paper.png: below the bow, inside the torn edges
 const PAPER_TEXT = { left: "13%", top: "25%", width: "74%", height: "58%" };

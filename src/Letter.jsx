@@ -1,22 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import envelope from "./assets/images/envelope.png";
 import polaroidStrip from "./assets/images/polaroid-strip.png";
-import paper from "./assets/images/paper.png";
 import photo1 from "./assets/images/polaroid11.jpeg";
 import photo2 from "./assets/images/polaroid12.jpeg";
 import photo3 from "./assets/images/polaroid10.jpeg";
 import photo4 from "./assets/images/polaroid9.jpeg";
 import { reasonsFor, LETTER } from "./reasons";
-import LetterPaper from "./LetterPaper";
+import LetterPaper from "./components/LetterPaper";
 
-// things 22 to 24 from reasons.js: the three notes next to the closed envelope
+// things 22 to 24 from reasons.js: the three notes next to the envelope
 const notes = reasonsFor("letter");
-
-// the four photos that go in the polaroid strip, top to bottom
 const STRIP_PHOTOS = [photo1, photo2, photo3, photo4];
-
-/* Measured from polaroid-strip.png: where the four photo windows are (in % of the strip).
-   If you swap in a different strip image, these numbers must change. */
 const STRIP_RATIO = "429 / 1522";
 const STRIP_SLOTS = [
   { left: 23.08, top: 5.06, width: 59.67, height: 19.32 },
@@ -178,18 +172,9 @@ const DOODLES_LETTER = [
   },
 ];
 
-/* CLOSED ENVELOPE (stage 1). Layers, bottom to top:  paper (z-10)  ->  text (z-20)  ->  envelope (z-30).
-   LETTER_WINDOW is the off-white paper's box, in % of the envelope image. Its top edge is where the
-   paper peeks out above the envelope; its bottom is hidden behind the envelope's front, so the text
-   just runs behind the envelope like a real letter. Nudge these numbers if the paper/text sit a bit off.
-   CLICK_HERE is where the "Click here" label goes (also % of the envelope image). */
-const LETTER_WINDOW = {
-  left: "16.9%",
-  top: "23.8%",
-  width: "65.6%",
-  height: "45%",
-};
-const CLICK_HERE = { left: "24%", top: "50.5%", width: "52%", height: "11%" };
+// the visible white paper inside envelope.png, as % of the whole image
+const PAPER_SHAPE =
+  "polygon(16.9% 23.8%, 82.7% 23.6%, 82.8% 46.3%, 62.1% 67.4%, 37.9% 67.4%, 16.9% 46.3%)";
 
 /* OPENED LETTER (stage 2): paper.png is 736 x 1308. PAPER_TEXT is where the text goes on it
    (in % of the image): below the bow clip and inside the torn edges. */
@@ -623,45 +608,33 @@ const Letter = () => {
                     }}
                   />
 
-                  {/* the button = the white part of the letter that shows above the envelope's front flap.
-                      clip-path cuts off everything outside it, so no text can spill onto the envelope. */}
                   <button
                     ref={buttonRef}
                     type="button"
                     onClick={openLetter}
                     aria-label="Click here to open the letter"
-                    className="group absolute cursor-pointer text-left text-[#172343] outline-none"
-                    style={{
-                      left: LETTER_WINDOW.left,
-                      top: LETTER_WINDOW.top,
-                      width: LETTER_WINDOW.width,
-                      height: LETTER_WINDOW.height,
-                      clipPath: LETTER_WINDOW.clip,
-                    }}
+                    className="group absolute inset-0 block cursor-pointer text-[#172343] outline-none"
+                    style={{ clipPath: PAPER_SHAPE }}
                   >
-                    {/* the start of the letter, starting at the top of the paper (it fades out at the bottom) */}
-                    <span
-                      className="absolute inset-x-[6%] top-[5%] block h-[52%] overflow-hidden"
-                      style={{
-                        maskImage:
-                          "linear-gradient(to bottom, #000 62%, transparent 100%)",
-                        WebkitMaskImage:
-                          "linear-gradient(to bottom, #000 62%, transparent 100%)",
-                      }}
-                    >
-                      <span className="block text-[max(0.95rem,4.2cqw)] leading-none text-[#b8860b]">
-                        {LETTER.greeting}
-                      </span>
-                      <span className="mt-[0.8cqw] block font-serif text-[max(0.55rem,2.05cqw)] leading-[1.45]">
-                        {LETTER.paragraphs[0]}
+                    <span className="absolute inset-x-0 top-[25.5%] text-center">
+                      <span className="border-b-2 border-[#d4a017] font-serif text-[max(0.9rem,3.4cqw)] font-bold group-focus-visible:bg-[#f2c14e]/40">
+                        Click here
                       </span>
                     </span>
 
-                    {/* "Click here", on the white paper just under the preview */}
-                    <span className="absolute left-[18%] top-[66%] flex h-[22%] w-[64%] items-center justify-center">
-                      <span className="lt-pulse border-b-2 border-[#d4a017] pb-0.5 text-[max(1.2rem,5.4cqw)] leading-none text-[#172343] group-focus-visible:bg-[#f2c14e]/30">
-                        Click here
+                    {/* runs on behind the envelope; the clip-path cuts it at the paper's edges */}
+                    <span className="absolute left-[19%] right-[18%] top-[32%] block text-left">
+                      <span className="block text-[max(1rem,4.4cqw)] leading-tight text-[#b8860b]">
+                        {LETTER.greeting}
                       </span>
+                      {LETTER.paragraphs.map((p, i) => (
+                        <span
+                          key={i}
+                          className="mt-[1cqw] block font-serif text-[max(0.65rem,2.6cqw)] leading-normal"
+                        >
+                          {p}
+                        </span>
+                      ))}
                     </span>
                   </button>
                 </div>
