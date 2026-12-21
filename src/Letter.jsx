@@ -1,28 +1,32 @@
 import React, { useEffect, useRef, useState } from "react";
 import envelope from "./assets/images/envelope.png";
 import polaroidStrip from "./assets/images/polaroid-strip.png";
-import photo1 from "./assets/images/polaroid1.jpeg"; // placeholders: swap for the 3 photos that go in the strip
-import photo2 from "./assets/images/polaroid2.jpeg";
-import photo3 from "./assets/images/polaroid3.jpeg";
+import paper from "./assets/images/paper.png";
+import photo1 from "./assets/images/polaroid11.jpeg";
+import photo2 from "./assets/images/polaroid12.jpeg";
+import photo3 from "./assets/images/polaroid10.jpeg";
+import photo4 from "./assets/images/polaroid9.jpeg";
 import { reasonsFor, LETTER } from "./reasons";
+import LetterPaper from "./LetterPaper";
 
 // things 22 to 24 from reasons.js: the three notes next to the closed envelope
 const notes = reasonsFor("letter");
 
-// the three photos that go in the polaroid strip, top to bottom
-const STRIP_PHOTOS = [photo1, photo2, photo3];
+// the four photos that go in the polaroid strip, top to bottom
+const STRIP_PHOTOS = [photo1, photo2, photo3, photo4];
 
-/* Measured from polaroid-strip.png: where the three photo windows are (in % of the strip).
+/* Measured from polaroid-strip.png: where the four photo windows are (in % of the strip).
    If you swap in a different strip image, these numbers must change. */
-const STRIP_RATIO = "432 / 1178";
+const STRIP_RATIO = "429 / 1522";
 const STRIP_SLOTS = [
-  { left: 21.76, top: 6.71, width: 61.11, height: 25.04 },
-  { left: 22.69, top: 35.99, width: 61.11, height: 25.38 },
-  { left: 22.22, top: 65.62, width: 61.11, height: 25.3 },
+  { left: 23.08, top: 5.06, width: 59.67, height: 19.32 },
+  { left: 23.08, top: 27.79, width: 59.67, height: 19.38 },
+  { left: 23.08, top: 50.66, width: 59.67, height: 19.19 },
+  { left: 23.08, top: 73.39, width: 59.67, height: 19.32 },
 ];
 
 /* ------------------------------------------------------------------
-  DOODLES 
+  DOODLES
   m = position on phones, d = position on big screens (lg and up)
   top/bottom/left/right are % of the group; negative = hangs outside it.
   w = [phone, desktop] width as % of the group's width
@@ -159,21 +163,38 @@ const DOODLES_LETTER = [
   },
   {
     file: "kiss-mark.png",
-    w: [11, 8],
+    w: [12, 9],
     rot: 15,
-    hideOnMobile: true,
-    m: { bottom: "-3%", right: "4%" },
-    d: { bottom: "-3%", right: "5%" },
+    m: { top: "14%", right: "-3%" },
+    d: { top: "14%", right: "-3%" },
   },
   {
     file: "love-letter.png",
-    w: [14, 11],
+    w: [15, 12],
     rot: -6,
     hideOnMobile: true,
-    m: { bottom: "-5%", left: "4%" },
-    d: { bottom: "-5%", left: "5%" },
+    m: { bottom: "6%", left: "-6%" },
+    d: { bottom: "6%", left: "-7%" },
   },
 ];
+
+/* CLOSED ENVELOPE (stage 1). Layers, bottom to top:  paper (z-10)  ->  text (z-20)  ->  envelope (z-30).
+   LETTER_WINDOW is the off-white paper's box, in % of the envelope image. Its top edge is where the
+   paper peeks out above the envelope; its bottom is hidden behind the envelope's front, so the text
+   just runs behind the envelope like a real letter. Nudge these numbers if the paper/text sit a bit off.
+   CLICK_HERE is where the "Click here" label goes (also % of the envelope image). */
+const LETTER_WINDOW = {
+  left: "16.9%",
+  top: "23.8%",
+  width: "65.6%",
+  height: "45%",
+};
+const CLICK_HERE = { left: "24%", top: "50.5%", width: "52%", height: "11%" };
+
+/* OPENED LETTER (stage 2): paper.png is 736 x 1308. PAPER_TEXT is where the text goes on it
+   (in % of the image): below the bow clip and inside the torn edges. */
+const PAPER_RATIO = 736 / 1308;
+const PAPER_TEXT = { left: "14%", top: "26%", width: "74%", height: "57%" };
 
 // posts a doodle's CSS variables (positions on phones and on big screens)
 const posVars = (m, d) => ({
@@ -188,8 +209,8 @@ const posVars = (m, d) => ({
 });
 
 /* ------------------------------------------------------------------
-   BACKGROUND LINE ICONS  (thin gold and white outlines, like the other sections)
-   Positions are % of the section. size = px, rot = tilt, o = opacity.
+  BACKGROUND LINE ICONS  (thin gold and white outlines, like the other sections)
+  Positions are % of the section. size = px, rot = tilt, o = opacity.
    ------------------------------------------------------------------ */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
@@ -392,6 +413,7 @@ const Letter = () => {
   const [phase, setPhase] = useState("closed"); // "closed" -> "opening" -> "open"
   const [show2, setShow2] = useState(false); // the opened letter fades in
   const [missing, setMissing] = useState([]); // doodle files that failed to load
+  const [envRatio, setEnvRatio] = useState(1.5); // envelope image height / width (read once it loads)
   const opened = phase !== "closed";
 
   // 1) When this section scrolls into view, glide it into place and then lock the page.
@@ -584,35 +606,70 @@ const Letter = () => {
           }}
         >
           <div className="mx-auto grid w-full max-w-336 grid-cols-1 items-center gap-y-8 lg:grid-cols-12 lg:gap-x-10">
-            {/* the envelope: the whole thing is the "Click here" button */}
-            <div className="lg:col-span-5">
-              <button
-                ref={buttonRef}
-                type="button"
-                onClick={openLetter}
-                aria-label="Click here to open the letter"
-                className="group relative mx-auto block w-[min(62vw,34rem,60svh)] cursor-pointer lg:w-[min(100%,34rem,64svh)]"
-              >
-                <img
-                  src={envelope}
-                  alt=""
-                  className="block h-auto w-full transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:-rotate-1"
-                  style={{
-                    filter:
-                      "drop-shadow(0 0 22px rgba(212,160,23,0.38)) drop-shadow(0 18px 24px rgba(0,0,0,0.45))",
-                  }}
-                />
-                {/* "Click here" written on the card sticking out of the envelope */}
-                <span className="absolute left-[14%] top-[27%] flex h-[21%] w-[72%] items-center justify-center text-[#172343]">
-                  <span className="lt-pulse border-b-2 border-[#d4a017] pb-1 text-[clamp(1.6rem,3.2vw,2.8rem)] leading-none">
-                    Click here
-                  </span>
-                </span>
-              </button>
+            {/* the envelope. The picture itself is NOT a button any more: the button sits on top of
+                the letter paper inside the envelope, and is clipped to the paper's visible white part.
+                On big screens it's bigger and hangs off the bottom of the screen a little. */}
+            <div className="lg:relative lg:col-span-6 lg:h-[calc(100svh-4rem)]">
+              <div className="relative mx-auto block w-[min(76vw,34svh)] @container lg:absolute lg:left-1/2 lg:top-[2svh] lg:mx-0 lg:w-[min(100%,46rem,88svh)] lg:-translate-x-1/2">
+                {/* envelope + button move together on hover (only when the letter itself is hovered) */}
+                <div className="relative transition-transform duration-500 has-[button:hover]:-translate-y-1.5 has-[button:hover]:-rotate-1">
+                  <img
+                    src={envelope}
+                    alt=""
+                    className="block h-auto w-full"
+                    style={{
+                      filter:
+                        "drop-shadow(0 0 22px rgba(212,160,23,0.38)) drop-shadow(0 18px 24px rgba(0,0,0,0.45))",
+                    }}
+                  />
+
+                  {/* the button = the white part of the letter that shows above the envelope's front flap.
+                      clip-path cuts off everything outside it, so no text can spill onto the envelope. */}
+                  <button
+                    ref={buttonRef}
+                    type="button"
+                    onClick={openLetter}
+                    aria-label="Click here to open the letter"
+                    className="group absolute cursor-pointer text-left text-[#172343] outline-none"
+                    style={{
+                      left: LETTER_WINDOW.left,
+                      top: LETTER_WINDOW.top,
+                      width: LETTER_WINDOW.width,
+                      height: LETTER_WINDOW.height,
+                      clipPath: LETTER_WINDOW.clip,
+                    }}
+                  >
+                    {/* the start of the letter, starting at the top of the paper (it fades out at the bottom) */}
+                    <span
+                      className="absolute inset-x-[6%] top-[5%] block h-[52%] overflow-hidden"
+                      style={{
+                        maskImage:
+                          "linear-gradient(to bottom, #000 62%, transparent 100%)",
+                        WebkitMaskImage:
+                          "linear-gradient(to bottom, #000 62%, transparent 100%)",
+                      }}
+                    >
+                      <span className="block text-[max(0.95rem,4.2cqw)] leading-none text-[#b8860b]">
+                        {LETTER.greeting}
+                      </span>
+                      <span className="mt-[0.8cqw] block font-serif text-[max(0.55rem,2.05cqw)] leading-[1.45]">
+                        {LETTER.paragraphs[0]}
+                      </span>
+                    </span>
+
+                    {/* "Click here", on the white paper just under the preview */}
+                    <span className="absolute left-[18%] top-[66%] flex h-[22%] w-[64%] items-center justify-center">
+                      <span className="lt-pulse border-b-2 border-[#d4a017] pb-0.5 text-[max(1.2rem,5.4cqw)] leading-none text-[#172343] group-focus-visible:bg-[#f2c14e]/30">
+                        Click here
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* the three notes (things 22 to 24) with doodles around them */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <div className="relative mx-auto flex w-full max-w-176 flex-col gap-4 @container lg:block lg:h-[min(78svh,40rem)]">
                 {renderDoodles(DOODLES_NOTES, "notes", revealed)}
 
@@ -661,10 +718,10 @@ const Letter = () => {
         </div>
       )}
 
-      {/* ================= STAGE 2: the full letter + the polaroid strip ================= */}
+      {/* ================= STAGE 2: the full letter pulled out of the envelope + the polaroid strip ================= */}
       {opened && (
         <div
-          className="relative flex min-h-svh items-center px-[5%] py-10"
+          className="relative flex min-h-svh items-center px-[5%] py-7"
           style={{
             opacity: show2 ? 1 : 0,
             translate: show2 ? "0 0" : "0 40px",
@@ -673,46 +730,28 @@ const Letter = () => {
               "opacity 800ms ease 150ms, translate 900ms cubic-bezier(.2,.8,.3,1) 150ms, scale 900ms ease 150ms",
           }}
         >
-          <div className="mx-auto grid w-full max-w-336 grid-cols-1 items-center gap-y-14 lg:grid-cols-12 lg:gap-x-10">
-            {/* the letter */}
+          <div className="mx-auto grid w-full max-w-336 grid-cols-1 items-center gap-y-12 lg:grid-cols-12 lg:gap-x-10">
+            {/* The letter. It's the same blue envelope, with the letter paper (the card's cream colour)
+                pulled up out of it. The paper's bottom is notched to tuck into the envelope's flap.
+                --e is the envelope's width; everything is sized from it, so it fits the screen height. */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto w-full max-w-160 @container">
+              <LetterPaper>
                 {renderDoodles(DOODLES_LETTER, "letter", show2)}
-                <div
-                  className="lt-scroll max-h-[82svh] overflow-y-auto rounded-sm bg-[#fffaf0] px-[clamp(1.4rem,5cqw,3.2rem)] py-[clamp(1.4rem,4.5cqw,2.8rem)] text-[#172343] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
-                  style={{ rotate: "-0.8deg" }}
-                >
-                  <p className="text-[clamp(1.9rem,6.5cqw,3rem)] leading-none text-[#b8860b]">
-                    {LETTER.greeting}
-                  </p>
-                  <div className="mt-5 space-y-4 font-serif text-[clamp(0.95rem,2.6cqw,1.1rem)] leading-[1.75]">
-                    {LETTER.paragraphs.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-                  <p className="mt-6 text-[clamp(1.4rem,4.4cqw,2.1rem)] leading-tight">
-                    {LETTER.closing}
-                  </p>
-                  <p className="text-[clamp(1.6rem,5.2cqw,2.5rem)] leading-tight text-[#b8860b]">
-                    {LETTER.signature}
-                  </p>
-                </div>
-              </div>
+              </LetterPaper>
             </div>
 
-            {/* the polaroid strip: photos sit behind the frame, doodles around it */}
+            {/* the polaroid strip: four photos behind the frame, as tall as the screen (a little shorter) */}
             <div className="lg:col-span-5">
               <div
-                className="relative mx-auto @container"
+                className="relative mx-auto max-w-full @container"
                 style={{
-                  height: "min(86svh, 48rem)",
-                  width: "calc(min(86svh, 48rem) * 0.3667)", // 432 / 1178, the strip image's shape
-                  aspectRatio: STRIP_RATIO,
+                  height: "calc(100svh - 3.5rem)",
+                  width: "calc((100svh - 3.5rem) * 0.2819)", // 429 / 1522, the strip image's shape
                 }}
               >
                 {renderDoodles(DOODLES_STRIP, "strip", show2)}
 
-                {STRIP_SLOTS.map((s, i) => (
+                {STRIP_SLOTS.map((slot, i) => (
                   <img
                     key={i}
                     src={STRIP_PHOTOS[i]}
@@ -720,10 +759,10 @@ const Letter = () => {
                     className="absolute object-cover"
                     style={{
                       // a touch bigger than the window so the glitter frame tucks over the edges
-                      left: `${s.left - 1}%`,
-                      top: `${s.top - 0.6}%`,
-                      width: `${s.width + 2}%`,
-                      height: `${s.height + 1.2}%`,
+                      left: `${slot.left - 1}%`,
+                      top: `${slot.top - 0.4}%`,
+                      width: `${slot.width + 2}%`,
+                      height: `${slot.height + 0.8}%`,
                       opacity: show2 ? 1 : 0,
                       transition: `opacity 700ms ease ${600 + i * 250}ms`,
                     }}
