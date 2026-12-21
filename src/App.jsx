@@ -1,11 +1,11 @@
 import "./App.css";
 import Footer from "./Footer";
 import Hero from "./Hero";
+import Letter from "./Letter";
 import Playlist from "./Playlist";
 import Polaroid from "./Polaroid";
 import Postcard from "./Postcard";
 import VideoTape from "./VideoTape";
-import Wishes from "./Wishes";
 
 function App() {
   return (
@@ -17,6 +17,7 @@ function App() {
       <Postcard />
       <Polaroid />
       <VideoTape />
+      <Letter />
       <Playlist />
       <Footer />
     </div>
