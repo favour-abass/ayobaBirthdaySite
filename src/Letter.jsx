@@ -167,8 +167,8 @@ const DOODLES_LETTER = [
     w: [15, 12],
     rot: -6,
     hideOnMobile: true,
-    m: { bottom: "6%", left: "-6%" },
-    d: { bottom: "6%", left: "-7%" },
+    m: { bottom: "18%", left: "-6%" },
+    d: { bottom: "18%", left: "-7%" },
   },
 ];
 
@@ -591,12 +591,8 @@ const Letter = () => {
           }}
         >
           <div className="mx-auto grid w-full max-w-336 grid-cols-1 items-center gap-y-8 lg:grid-cols-12 lg:gap-x-10">
-            {/* the envelope. The picture itself is NOT a button any more: the button sits on top of
-                the letter paper inside the envelope, and is clipped to the paper's visible white part.
-                On big screens it's bigger and hangs off the bottom of the screen a little. */}
-            <div className="lg:relative lg:col-span-6 lg:h-[calc(100svh-4rem)]">
-              <div className="relative mx-auto block w-[min(76vw,34svh)] @container lg:absolute lg:left-1/2 lg:top-[2svh] lg:mx-0 lg:w-[min(100%,46rem,88svh)] lg:-translate-x-1/2">
-                {/* envelope + button move together on hover (only when the letter itself is hovered) */}
+            <div className="lg:col-span-6 lg:flex lg:h-[calc(100svh-4rem)] lg:items-center lg:justify-center">
+              <div className="relative mx-auto w-[min(76vw,34svh)] @container lg:w-[min(100%,46rem,calc((100svh-4rem)*0.8))]">
                 <div className="relative transition-transform duration-500 has-[button:hover]:-translate-y-1.5 has-[button:hover]:-rotate-1">
                   <img
                     src={envelope}
@@ -613,28 +609,33 @@ const Letter = () => {
                     type="button"
                     onClick={openLetter}
                     aria-label="Click here to open the letter"
-                    className="group absolute inset-0 block cursor-pointer text-[#172343] outline-none"
-                    style={{ clipPath: PAPER_SHAPE }}
+                    className="group absolute inset-0 block cursor-pointer outline-none"
                   >
-                    <span className="absolute inset-x-0 top-[25.5%] text-center">
-                      <span className="border-b-2 border-[#d4a017] font-serif text-[max(0.9rem,3.4cqw)] font-bold group-focus-visible:bg-[#f2c14e]/40">
+                    {/* on the blue flap, above the paper */}
+                    <span className="absolute inset-x-0 top-[14%] text-center">
+                      <span className="lt-pulse inline-block border-b-2 border-[#d4a017] font-serif text-[max(0.9rem,3.8cqw)] font-bold text-[#fffaf0] group-focus-visible:bg-[#f2c14e]/30">
                         Click here
                       </span>
                     </span>
 
-                    {/* runs on behind the envelope; the clip-path cuts it at the paper's edges */}
-                    <span className="absolute left-[19%] right-[18%] top-[32%] block text-left">
-                      <span className="block text-[max(1rem,4.4cqw)] leading-tight text-[#b8860b]">
-                        {LETTER.greeting}
-                      </span>
-                      {LETTER.paragraphs.map((p, i) => (
-                        <span
-                          key={i}
-                          className="mt-[1cqw] block font-serif text-[max(0.65rem,2.6cqw)] leading-normal"
-                        >
-                          {p}
+                    {/* only this layer is clipped to the white paper */}
+                    <span
+                      className="absolute inset-0 block text-[#172343]"
+                      style={{ clipPath: PAPER_SHAPE }}
+                    >
+                      <span className="absolute left-[19%] right-[18%] top-[27%] block text-left">
+                        <span className="block text-[max(1rem,4.4cqw)] leading-tight text-[#b8860b]">
+                          {LETTER.greeting}
                         </span>
-                      ))}
+                        {LETTER.paragraphs.map((p, i) => (
+                          <span
+                            key={i}
+                            className="mt-[1cqw] block font-serif text-[max(0.65rem,2.6cqw)] leading-normal"
+                          >
+                            {p}
+                          </span>
+                        ))}
+                      </span>
                     </span>
                   </button>
                 </div>
@@ -694,7 +695,7 @@ const Letter = () => {
       {/* ================= STAGE 2: the full letter pulled out of the envelope + the polaroid strip ================= */}
       {opened && (
         <div
-          className="relative flex min-h-svh items-center px-[5%] py-7"
+          className="relative flex min-h-svh items-center px-[5%] py-3"
           style={{
             opacity: show2 ? 1 : 0,
             translate: show2 ? "0 0" : "0 40px",

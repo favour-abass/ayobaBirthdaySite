@@ -1,15 +1,14 @@
 import React, { useLayoutEffect, useRef } from "react";
-import paper from "../assets/images/paper.png"; // 736 x 1308, transparent background
+import paper from "../assets/images/paper.png";
 import { LETTER } from "../reasons";
 
 // where the text goes, in % of paper.png: below the bow, inside the torn edges
-const PAPER_TEXT = { left: "13%", top: "25%", width: "74%", height: "58%" };
+const PAPER_TEXT = { left: "12%", top: "24%", width: "76%", height: "61%" };
 
 const LetterPaper = ({ children }) => {
   const boxRef = useRef(null);
   const textRef = useRef(null);
 
-  // find the biggest font size at which the whole letter fits on the paper
   useLayoutEffect(() => {
     const box = boxRef.current;
     const text = textRef.current;
@@ -43,7 +42,7 @@ const LetterPaper = ({ children }) => {
   }, []);
 
   return (
-    <div className="relative mx-auto aspect-736/1308 w-[min(96vw,34rem)] @container lg:w-[min(100%,calc((100svh-3.5rem)*0.5627))]">
+    <div className="relative mx-auto aspect-736/1308 w-[min(96vw,34rem)] @container lg:mb-[calc((100svh-1.5rem)*-0.147)] lg:w-[min(100%,calc((100svh-1.5rem)*0.645))]">
       {children}
       <img
         src={paper}
