@@ -509,7 +509,7 @@ const Polaroid = () => {
       {/* ---------- Content ---------- */}
       <div className="relative z-10 px-4 md:px-8">
         <h2 className="font-script text-4xl md:text-4xl lg:text-5xl text-center text-white mb-8 md:mb-6 reveal">
-          Our Year Together
+          Our Time Together
         </h2>
 
         {/* The road is drawn from the real polaroid positions (see drawRoad), behind

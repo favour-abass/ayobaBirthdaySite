@@ -621,9 +621,8 @@ function Postcard() {
                 src={postcardImg}
                 alt="postcard"
               />
-              <p className="absolute left-[28.6%] top-[15.9%] w-2/5 -rotate-6 text-[8cqw] leading-[1.11] primaryAccent-text">
-                always find time for the things that make you feel happy to be
-                alive
+              <p className="absolute left-[22.6%] top-[22.9%] w-3/5 -rotate-5 text-[8cqw] leading-[1.11] primaryAccent-text">
+                Find all 24 things I love about you as you explore. 🤭
               </p>
             </div>
             {renderNotes(2)}
