@@ -569,7 +569,9 @@ const VideoTape = () => {
                 >
                   <div className="relative">
                     <video
-                      className="block aspect-16/10 w-full bg-black object-cover"
+                      className={`block aspect-16/10 w-full bg-black object-cover ${
+                        index === 5 ? "object-bottom" : "object-center"
+                      }`}
                       muted
                       loop
                       autoPlay
