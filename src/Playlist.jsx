@@ -269,7 +269,7 @@ const Playlist = () => {
   }, []);
 
   return (
-    <div className="relative isolate overflow-hidden py-20 px-33 grid grid-cols-12 gap-20 supporting-bg">
+    <div className="relative isolate overflow-hidden supporting-bg flex flex-col items-center gap-8 px-6 pt-16 pb-12 lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-20 lg:px-33 lg:py-20">
       <style>{`
         @keyframes playlist-float {
           0%, 100% { translate: 0 0; }
@@ -394,7 +394,7 @@ const Playlist = () => {
         alt=""
         aria-hidden="true"
         draggable="false"
-        className="pointer-events-none select-none absolute -z-10 bottom-15 right-0 w-[55%] max-w-none"
+        className="pointer-events-none select-none absolute -z-10 bottom-75 right-0 w-full max-w-none lg:bottom-15 lg:w-[55%]"
       />
 
       {/* blue music notes, top-right (behind) */}
@@ -416,7 +416,7 @@ const Playlist = () => {
         y={286}
         w={600}
         h={162}
-        className="absolute -z-10 bottom-[3%] left-[6%] w-[16%] -scale-x-100 opacity-80"
+        className="hidden lg:block absolute -z-10 bottom-[3%] left-[6%] w-[16%] -scale-x-100 opacity-80"
       />
 
       {/* headphones resting on the edge of the vinyl (in front) */}
@@ -427,12 +427,12 @@ const Playlist = () => {
         y={392}
         w={317}
         h={288}
-        className="playlist-float absolute z-30 bottom-[13%] left-[39%] w-[10%] -rotate-12"
+        className="hidden lg:block playlist-float absolute z-30 bottom-[13%] left-[39%] w-[10%] -rotate-12"
         imgStyle={{ filter: STICKER }}
       />
 
       {/* Spotify screenshot in a gold frame: gold edge, thin navy gap, thin gold line, then the picture */}
-      <div className="mx-auto col-span-5 self-start w-80 rounded-[1.4rem] p-1.25 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)]">
+      <div className="mx-auto w-full max-w-80 rounded-[1.4rem] p-1.25 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)] lg:col-span-5 lg:self-start">
         <div className="rounded-[1.1rem] bg-[#080f2b] p-1.25">
           <div className="rounded-[0.8rem] p-0.5 bg-[#d4a017]/80">
             <img
@@ -443,16 +443,21 @@ const Playlist = () => {
           </div>
         </div>
       </div>
-      <div className="relative col-span-7">
+      <div className="relative h-88 w-full max-w-88 lg:col-span-7 lg:h-auto lg:max-w-none">
         <img
           src={qrCode}
           alt=""
-          className="playlist-sway absolute z-20 top-20 left-60 w-sm"
+          className="playlist-sway absolute z-20 right-0 bottom-0 w-[65%] lg:right-auto lg:bottom-auto lg:top-20 lg:left-60 lg:w-sm"
         />
-        <img src={vinyl} alt="" className="playlist-spin absolute z-10 w-md" />
+        <img
+          src={vinyl}
+          alt=""
+          className="playlist-spin absolute z-10 left-0 top-0 w-[75%] lg:left-auto lg:top-auto lg:w-md"
+        />
       </div>
+
       {/* caption at the bottom of the section */}
-      <p className="relative z-30 top-12 col-span-12 -mt-6 text-center text-5xl tracking-wide text-[#f2c14e] drop-shadow-[0_2px_8px_rgba(212,160,23,0.45)]">
+      <p className="relative z-30 col-span-12 text-center text-4xl tracking-wide text-[#f2c14e] drop-shadow-[0_2px_8px_rgba(212,160,23,0.45)] lg:top-12 lg:-mt-6 lg:text-5xl">
         Songs I've Loved You Through <span aria-hidden="true">♡</span>
       </p>
     </div>

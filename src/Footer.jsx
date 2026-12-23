@@ -7,10 +7,6 @@ import { reasonsFor } from "./reasons";
      FILL = "#e3f4ff"   GLOW = "rgba(110, 190, 255, 0.95)" */
 const FILL = "#fff7dc";
 const GLOW = "rgba(242, 193, 78, 0.95)";
-
-// things 22 to 24 from reasons.js: the finale at the bottom of the photo
-const [thing22, thing23, thing24] = reasonsFor("footer");
-
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const WHITE = "#ffffff";
@@ -25,28 +21,159 @@ const WHITE = "#ffffff";
    ------------------------------------------------------------------ */
 const BG_ICONS = [
   // left side
-  { icon: "cake",     top: "9%",  left: "5%",   size: 46, rot: -8,  c: GOLD,  o: 0.55 },
-  { icon: "cupcake",  top: "13%", left: "21%",  size: 36, rot: 6,   c: WHITE, o: 0.45, hideOnMobile: true },
-  { icon: "balloon",  top: "27%", left: "12%",  size: 36, rot: 10,  c: WHITE, o: 0.5 },
-  { icon: "popper",   top: "46%", left: "3%",   size: 48, rot: -6,  c: GOLD,  o: 0.55 },
-  { icon: "candle",   top: "66%", left: "11%",  size: 34, rot: 8,   c: WHITE, o: 0.5,  hideOnMobile: true },
-  { icon: "gift",     top: "85%", left: "5%",   size: 46, rot: -8,  c: GOLD,  o: 0.55 },
-  { icon: "hat",      top: "82%", left: "20%",  size: 38, rot: 12,  c: WHITE, o: 0.45, hideOnMobile: true },
+  {
+    icon: "cake",
+    top: "9%",
+    left: "5%",
+    mTop: "2%",
+    mLeft: "1%",
+    size: 46,
+    rot: -8,
+    c: GOLD,
+    o: 0.55,
+  },
+  {
+    icon: "cupcake",
+    top: "13%",
+    left: "21%",
+    size: 36,
+    rot: 6,
+    c: WHITE,
+    o: 0.45,
+    hideOnMobile: true,
+  },
+  {
+    icon: "balloon",
+    top: "27%",
+    left: "12%",
+    size: 36,
+    rot: 10,
+    c: WHITE,
+    o: 0.5,
+  },
+  {
+    icon: "popper",
+    top: "46%",
+    left: "3%",
+    size: 48,
+    rot: -6,
+    c: GOLD,
+    o: 0.55,
+  },
+  {
+    icon: "candle",
+    top: "66%",
+    left: "11%",
+    size: 34,
+    rot: 8,
+    c: WHITE,
+    o: 0.5,
+    hideOnMobile: true,
+  },
+  { icon: "gift", top: "85%", left: "5%", size: 46, rot: -8, c: GOLD, o: 0.55 },
+  {
+    icon: "hat",
+    top: "82%",
+    left: "20%",
+    size: 38,
+    rot: 12,
+    c: WHITE,
+    o: 0.45,
+    hideOnMobile: true,
+  },
 
   // top and bottom edges
-  { icon: "streamer", top: "4%",  left: "37%",  size: 36, rot: 0,   c: GOLD,  o: 0.5,  hideOnMobile: true },
-  { icon: "balloon",  top: "7%",  left: "64%",  size: 40, rot: -8,  c: GOLD,  o: 0.55, hideOnMobile: true },
-  { icon: "cupcake",  top: "90%", left: "36%",  size: 38, rot: -6,  c: GOLD,  o: 0.5,  hideOnMobile: true },
-  { icon: "streamer", top: "88%", left: "52%",  size: 36, rot: 0,   c: WHITE, o: 0.45, hideOnMobile: true },
-  { icon: "candle",   top: "90%", left: "66%",  size: 34, rot: 6,   c: GOLD,  o: 0.5,  hideOnMobile: true },
+  {
+    icon: "streamer",
+    top: "4%",
+    left: "37%",
+    size: 36,
+    rot: 0,
+    c: GOLD,
+    o: 0.5,
+    hideOnMobile: true,
+  },
+  {
+    icon: "balloon",
+    top: "7%",
+    left: "64%",
+    size: 40,
+    rot: -8,
+    c: GOLD,
+    o: 0.55,
+    hideOnMobile: true,
+  },
+  {
+    icon: "cupcake",
+    top: "90%",
+    left: "36%",
+    size: 38,
+    rot: -6,
+    c: GOLD,
+    o: 0.5,
+    hideOnMobile: true,
+  },
+  {
+    icon: "streamer",
+    top: "88%",
+    left: "52%",
+    size: 36,
+    rot: 0,
+    c: WHITE,
+    o: 0.45,
+    hideOnMobile: true,
+  },
+  {
+    icon: "candle",
+    top: "90%",
+    left: "66%",
+    size: 34,
+    rot: 6,
+    c: GOLD,
+    o: 0.5,
+    hideOnMobile: true,
+  },
 
   // right side
-  { icon: "cake",     top: "12%", right: "6%",  size: 46, rot: 8,   c: WHITE, o: 0.5 },
-  { icon: "popper",   top: "30%", right: "4%",  size: 48, rot: 8,   c: GOLD,  o: 0.55 },
-  { icon: "candle",   top: "48%", right: "11%", size: 34, rot: -8,  c: WHITE, o: 0.5,  hideOnMobile: true },
-  { icon: "gift",     top: "62%", right: "4%",  size: 46, rot: 8,   c: GOLD,  o: 0.55 },
-  { icon: "balloon",  top: "78%", right: "13%", size: 36, rot: -6,  c: WHITE, o: 0.5 },
-  { icon: "hat",      top: "86%", right: "5%",  size: 40, rot: -10, c: GOLD,  o: 0.55 },
+  { icon: "cake", top: "12%", right: "6%", size: 46, rot: 8, c: WHITE, o: 0.5 },
+  {
+    icon: "popper",
+    top: "30%",
+    right: "4%",
+    size: 48,
+    rot: 8,
+    c: GOLD,
+    o: 0.55,
+  },
+  {
+    icon: "candle",
+    top: "48%",
+    right: "11%",
+    size: 34,
+    rot: -8,
+    c: WHITE,
+    o: 0.5,
+    hideOnMobile: true,
+  },
+  { icon: "gift", top: "62%", right: "4%", size: 46, rot: 8, c: GOLD, o: 0.55 },
+  {
+    icon: "balloon",
+    top: "78%",
+    right: "13%",
+    size: 36,
+    rot: -6,
+    c: WHITE,
+    o: 0.5,
+  },
+  {
+    icon: "hat",
+    top: "86%",
+    right: "5%",
+    size: 40,
+    rot: -10,
+    c: GOLD,
+    o: 0.55,
+  },
 ];
 
 const ICONS = {
@@ -84,7 +211,10 @@ const ICONS = {
       <path d="M3.5 20.5L8.5 8.5l7 7z" />
       <path d="M5.8 15.5l3.2 3.2" />
       <path d="M11 6.5c.5-2 2-3 4-3M14 10c1.5-1 3.5-1 5 0M10.5 5V2.5" />
-      <path d="M18.5 6.5h.01M6 4.5h.01M20.5 15h.01M17 19h.01" strokeWidth="2.2" />
+      <path
+        d="M18.5 6.5h.01M6 4.5h.01M20.5 15h.01M17 19h.01"
+        strokeWidth="2.2"
+      />
     </>
   ),
   balloon: (
@@ -114,7 +244,15 @@ const ICONS = {
 
 // white curly flourish ending in two little hearts (like the one in the inspo photo)
 const Flourish = () => (
-  <svg viewBox="0 0 120 50" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="block h-auto w-full">
+  <svg
+    viewBox="0 0 120 50"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="block h-auto w-full"
+  >
     <path d="M3 40 C14 16 30 44 43 28 S68 8 82 22 S92 34 98 26" />
     <g transform="translate(94 3) scale(0.72)">
       <path d="M12 21s-7-4.6-9.3-9.1C1.2 8.8 3 5 6.6 5c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3 3.6 0 5.4 3.8 3.9 6.9C19 16.4 12 21 12 21z" />
@@ -127,12 +265,20 @@ const Flourish = () => (
 
 const FLOURISHES = [
   { bottom: "20%", right: "20%", w: [90, 12, 190], rot: -4, o: 0.6 },
-  { top: "22%", left: "17%", w: [80, 10, 160], rot: 176, o: 0.5, hideOnMobile: true },
+  {
+    top: "22%",
+    left: "17%",
+    w: [80, 10, 160],
+    rot: 176,
+    o: 0.5,
+    hideOnMobile: true,
+  },
 ];
 
 // the middle of the section, where the text is: the tiny hearts and confetti stay out of it
 const TEXT_ZONE = { x1: 22, x2: 78, y1: 34, y2: 68 };
-const inTextZone = (x, y) => x > TEXT_ZONE.x1 && x < TEXT_ZONE.x2 && y > TEXT_ZONE.y1 && y < TEXT_ZONE.y2;
+const inTextZone = (x, y) =>
+  x > TEXT_ZONE.x1 && x < TEXT_ZONE.x2 && y > TEXT_ZONE.y1 && y < TEXT_ZONE.y2;
 
 const Footer = () => {
   const ref = useRef(null);
@@ -211,7 +357,7 @@ const Footer = () => {
   return (
     <div
       ref={ref}
-      className={`relative isolate min-h-screen overflow-hidden ${visible ? "ft-visible" : ""}`}
+      className={`relative isolate min-h-[140vw] md:min-h-screen overflow-hidden ${visible ? "ft-visible" : ""}`}
       style={{ "--ft-fill": FILL, "--ft-glow": GLOW }}
     >
       <style>{`
@@ -297,15 +443,18 @@ const Footer = () => {
         }
       `}</style>
 
-      {/* The image is the background of the whole section */}
+      {/* The image as the background of the whole section */}
       <img
         src={img}
         alt=""
-        className="ft-bg absolute inset-0 -z-20 h-full w-full object-cover object-[50%_25%]"
+        className="ft-bg absolute inset-0 -z-20 h-full w-full object-cover object-[52%_35%] md:object-[50%_25%]"
       />
 
       {/* Blue tint over the photo (change the /40 for a stronger or lighter tint) */}
-      <div className="absolute inset-0 -z-10 bg-[#080f2b]/40" aria-hidden="true" />
+      <div
+        className="absolute inset-0 -z-10 bg-[#080f2b]/40"
+        aria-hidden="true"
+      />
 
       {/* Fades the photo into the playlist section above it (same colour as that section) */}
       <div
@@ -314,13 +463,20 @@ const Footer = () => {
       />
 
       {/* ---------- Decorations ---------- */}
-      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+      >
         {/* thin gold frame, like the one around the playlist screenshot */}
         <div className="absolute inset-3 rounded-[1.4rem] border border-[#d4a017]/55 md:inset-5" />
         <div className="absolute inset-4.5 rounded-[1.2rem] border border-[#f2c14e]/25 md:inset-7" />
 
         {/* two dotted gold waves */}
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
+        >
           <path
             d="M-10 70 C140 20 260 120 420 70 S700 20 860 75 S960 100 1010 60"
             fill="none"
@@ -417,7 +573,7 @@ const Footer = () => {
             strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={`ft-el ft-drift absolute ${b.hideOnMobile ? "hidden md:block" : ""}`}
+            className={`ft-el ft-drift absolute ${b.hideOnMobile ? "hidden md:block" : ""} ${b.mTop ? "max-md:top-(--mt)! max-md:left-(--ml)!" : ""}`}
             style={{
               top: b.top,
               left: b.left,
@@ -427,6 +583,8 @@ const Footer = () => {
               color: b.c,
               rotate: `${b.rot}deg`,
               "--o": b.o,
+              "--mt": b.mTop,
+              "--ml": b.mLeft,
               transitionDelay: `${300 + i * 60}ms`,
               animationDelay: `${(i % 6) * 0.9}s`,
             }}
@@ -438,56 +596,14 @@ const Footer = () => {
 
       {/* Two lines of text, centred both ways */}
       <div className="absolute inset-0 z-10 flex items-center justify-center px-4 text-center">
-        <h1 className="leading-[1.05]">
-          <span className="ft-line ft-text block whitespace-nowrap text-[clamp(2.25rem,6.5vw,7rem)]">
+        <h1 className="leading-[1.05] mb-28 md:mb-0 text-[clamp(3rem,6.5vw,7rem)]">
+          <span className="ft-line ft-text block whitespace-nowrap">
             Happy Birthday
           </span>
-          <span className="ft-line ft-l2 ft-text block whitespace-nowrap text-[clamp(2.25rem,6.5vw,7rem)]">
+          <span className="ft-line ft-l2 ft-text block whitespace-nowrap">
             My Love
           </span>
         </h1>
-      </div>
-
-      {/* The finale: things 22, 23 and 24, on a soft dark fade so they're easy to read */}
-      <div
-        className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-4 pb-14 pt-32 text-center md:pb-16"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(8,15,43,0.92), rgba(8,15,43,0.6) 55%, rgba(8,15,43,0))",
-        }}
-      >
-        <div className="mb-5 flex flex-wrap items-start justify-center gap-x-12 gap-y-4">
-          {[thing22, thing23].map(
-            (r, i) =>
-              r && (
-                <div key={r.n} className={`ft-line ${i ? "ft-l4" : "ft-l3"} max-w-xs`}>
-                  <span className="mx-auto mb-1 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b]">
-                    {r.n}
-                  </span>
-                  <p className="text-[1.35rem] leading-tight text-[#fff7dc] md:text-[1.9rem]">
-                    {r.title}
-                  </p>
-                  {r.note && (
-                    <p className="font-sans text-sm text-[#fff7dc]/75">{r.note}</p>
-                  )}
-                </div>
-              ),
-          )}
-        </div>
-
-        {thing24 && (
-          <div className="ft-line ft-l5">
-            <span className="mx-auto mb-1 grid h-8 w-8 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-sm font-bold text-[#080f2b]">
-              {thing24.n}
-            </span>
-            <p className="ft-text text-4xl leading-none md:text-6xl">{thing24.title}</p>
-            {thing24.note && (
-              <p className="mx-auto mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[#fff7dc]/90 md:text-base">
-                {thing24.note}
-              </p>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );
