@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
+import MusicButton from "./components/MusicButton";
 
 const CONFETTI_COLORS = ["#d4a017", "#f2c14e", "#b8860b", "#ffffff", "#172343"];
 const CONFETTI_COUNT = 110;
@@ -98,7 +99,7 @@ function Confetti({ width, height }) {
   );
 }
 
-function Hero() {
+function Hero({ music }) {
   const ref = useRef(null);
   const [size, setSize] = useState(null);
 
@@ -228,6 +229,8 @@ function Hero() {
 
       {/* Confetti (plays once, then stays) */}
       {size && <Confetti width={size.width} height={size.height} />}
+
+      {music && <MusicButton {...music} />}
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex max-w-[110rem] flex-col items-center justify-center gap-2 px-4 py-12 sm:px-8 md:flex-row md:gap-6 md:pt-24">

@@ -7,12 +7,9 @@ import blueMusic from "./assets/images/blue-music.png";
 import headphones from "./assets/images/headphones.png";
 import { reasonsFor } from "./reasons";
 
-// thing 22 from reasons.js: a note stuck between the playlist card and the vinyl
-const [note] = reasonsFor("playlist");
-
-/* Shows just part of an image. Your blue-music and headphones files have a lot of
-   empty transparent space around the artwork, so this crops to the artwork itself.
-   iw/ih = the image's real size, x/y/w/h = the box to show (all in the image's own pixels). */
+/* Shows just part of an image. Blue-music notes and headphones files have a lot of
+  empty transparent space around the artwork, so this crops to the artwork itself.
+  iw/ih = the image's real size, x/y/w/h = the box to show (all in the image's own pixels). */
 const Cropped = ({ src, iw, x, y, w, h, className = "", imgStyle }) => (
   <div
     aria-hidden="true"
@@ -35,11 +32,11 @@ const Cropped = ({ src, iw, x, y, w, h, className = "", imgStyle }) => (
 );
 
 /* ------------------------------------------------------------------
-   BACKGROUND SVG ICONS  (faint gold line icons, music themed)
-   Positions are % of the section. Use left OR right, and top.
-   size = px, rot = tilt, o = opacity. Add, remove or move freely.
-   They sit behind everything, so they only show in the free spaces.
-   ------------------------------------------------------------------ */
+  BACKGROUND SVG ICONS  (faint gold line icons, music themed)
+  Positions are % of the section. Use left OR right, and top.
+  size = px, rot = tilt, o = opacity. Add, remove or move freely.
+  They sit behind everything, so they only show in the free spaces.
+  ------------------------------------------------------------------ */
 const GOLD = "#d4a017";
 const PALE = "#f2c14e";
 const BG_ICONS = [
@@ -397,7 +394,7 @@ const Playlist = () => {
         alt=""
         aria-hidden="true"
         draggable="false"
-        className="pointer-events-none select-none absolute -z-10 bottom-0 right-0 w-[55%] max-w-none"
+        className="pointer-events-none select-none absolute -z-10 bottom-15 right-0 w-[55%] max-w-none"
       />
 
       {/* blue music notes, top-right (behind) */}
@@ -430,11 +427,10 @@ const Playlist = () => {
         y={392}
         w={317}
         h={288}
-        className="playlist-float absolute z-30 bottom-[9%] left-[39%] w-[10%] -rotate-12"
+        className="playlist-float absolute z-30 bottom-[13%] left-[39%] w-[10%] -rotate-12"
         imgStyle={{ filter: STICKER }}
       />
 
-      {/* ---------- Your section (unchanged) ---------- */}
       {/* Spotify screenshot in a gold frame: gold edge, thin navy gap, thin gold line, then the picture */}
       <div className="mx-auto col-span-5 self-start w-80 rounded-[1.4rem] p-1.25 playlist-frame shadow-[0_0_28px_rgba(212,160,23,0.28),0_10px_30px_rgba(0,0,0,0.35)]">
         <div className="rounded-[1.1rem] bg-[#080f2b] p-1.25">
@@ -455,25 +451,10 @@ const Playlist = () => {
         />
         <img src={vinyl} alt="" className="playlist-spin absolute z-10 w-md" />
       </div>
-
-      {/* The note: sits under the content on small screens, stuck beside the vinyl on big ones */}
-      {note && (
-        <div className="col-span-12 mx-auto w-full max-w-sm lg:contents">
-          <div className="relative z-30 rounded-md bg-[#fffaf0] px-4 py-3 text-center text-[#172343] shadow-[0_8px_18px_rgba(0,0,0,0.4)] lg:absolute lg:left-[38.5%] lg:top-[11%] lg:w-[clamp(11rem,15vw,15rem)] lg:-rotate-2">
-            <span className="absolute -left-2 -top-3 grid h-7 w-7 place-items-center rounded-full bg-linear-to-br from-[#f2c14e] to-[#b8860b] font-sans text-[13px] font-bold text-[#080f2b] shadow">
-              {note.n}
-            </span>
-            <p className="text-[clamp(1.2rem,1.7vw,1.6rem)] leading-[1.15]">
-              {note.title}
-            </p>
-            {note.note && (
-              <p className="mt-1 font-sans text-[0.8rem] leading-snug text-[#172343]/75">
-                {note.note}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+      {/* caption at the bottom of the section */}
+      <p className="relative z-30 top-12 col-span-12 -mt-6 text-center text-5xl tracking-wide text-[#f2c14e] drop-shadow-[0_2px_8px_rgba(212,160,23,0.45)]">
+        Songs I've Loved You Through <span aria-hidden="true">♡</span>
+      </p>
     </div>
   );
 };
