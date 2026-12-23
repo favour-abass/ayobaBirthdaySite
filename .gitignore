@@ -5,3 +5,14 @@
 # React Router
 /.react-router/
 /build/
+
+# Added by Merlin: never commit dependencies, build output or secrets
+.env.*
+!.env.example
+*.pem
+*.key
+Thumbs.db
+dist/
+*.log
+.turbo/
+.vercel
